@@ -1,38 +1,119 @@
+# 图片上传配置（上传的图片会自动存入 src/assets/images 文件夹）
 media:
   input: src/assets/images
   output: ~/assets/images
+
 content:
+  # ==========================================
+  # 1. 文章发布与可视化 SEO（对应 AstroWind 博客）
+  # ==========================================
   - name: posts
-    label: Posts
+    label: 文章管理 (Blog Posts)
     type: collection
-    path: src/data/post
-    filename: "{primary}.md"
+    path: src/data/post # 注：如果旧版 AstroWind 是 src/content/post，改这里即可
+    view:
+      fields: [title, publishDate, category, draft]
     fields:
       - name: title
+        label: 文章标题
         type: string
+        required: true
       - name: publishDate
+        label: 发布日期
         type: date
-      - name: updateDate
-        type: date
+        required: true
       - name: draft
+        label: 存为草稿（勾选后不公开显示）
         type: boolean
+        default: false
       - name: excerpt
-        type: text
-      - name: image
-        type: image
-      - name: imageAlt
+        label: 文章摘要（显示在列表页）
         type: string
+      - name: image
+        label: 封面图 (Featured Image)
+        type: image
       - name: category
+        label: 所属分类（如 Server / VPN / Tools）
         type: string
       - name: tags
+        label: 标签 (Tags)
         type: string
         list: true
-      - name: author
-        type: string
+      - name: metadata
+        label: 可视化 SEO 设置
+        type: object
+        fields:
+          - name: title
+            label: SEO 标题 (Meta Title，建议 60 字符内)
+            type: string
+          - name: description
+            label: SEO 描述 (Meta Description，建议 160 字符内)
+            type: string
+          - name: canonical
+            label: 规范链接 (Canonical URL，选填)
+            type: string
       - name: body
+        label: 正文内容
         type: rich-text
-你的仓库根目录/
-├── .pages.yml        <-- 放在这里
-├── package.json
-├── astro.config.ts
-└── src/
+
+  # ==========================================
+  # 2. 网站导航栏修改
+  # ==========================================
+  - name: navigation
+    label: 网站导航栏 (Navigation)
+    type: file
+    path: src/data/navigation.json
+    fields:
+      - name: headerLinks
+        label: 顶部主菜单
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: 菜单名称（如 Best VPNs）
+            type: string
+            required: true
+          - name: href
+            label: 跳转链接（如 /category/vpn）
+            type: string
+            required: true
+      - name: ctaButton
+        label: 顶部右侧高亮按钮 (CTA)
+        type: object
+        fields:
+          - name: text
+            label: 按钮文字（如 Top Deals）
+            type: string
+          - name: href
+            label: 跳转链接（可填 Affiliate 链接或专题页）
+            type: string
+
+  # ==========================================
+  # 3. 首页核心文案装修
+  # ==========================================
+  - name: homepage
+    label: 首页装修 (Homepage)
+    type: file
+    path: src/data/homepage.json
+    fields:
+      - name: seoTitle
+        label: 首页 SEO 标题
+        type: string
+      - name: seoDescription
+        label: 首页 SEO 描述
+        type: string
+      - name: heroTitle
+        label: 首屏主标题 (Hero Title)
+        type: string
+      - name: heroSubtitle
+        label: 首屏副标题 / 价值主张
+        type: string
+      - name: primaryCtaText
+        label: 主按钮文字（如 Compare Best Servers）
+        type: string
+      - name: primaryCtaLink
+        label: 主按钮链接
+        type: string
+      - name: heroImage
+        label: 首屏配图
+        type: image
