@@ -31,3 +31,8 @@ content:
         type: string
       - name: body
         type: rich-text
+你的仓库根目录/
+├── .pages.yml        <-- 放在这里
+├── package.json
+├── astro.config.ts
+└── src/
