@@ -1,8 +1,17 @@
 {
   "headerLinks": [
-    { "text": "Best Servers", "href": "/category/server" },
-    { "text": "VPN Alternatives", "href": "/category/vpn" },
-    { "text": "Blog", "href": "/blog" }
+    {
+      "text": "Best Tools",
+      "href": "/category/server"
+    },
+    {
+      "text": "VPN Alternatives",
+      "href": "/category/vpn"
+    },
+    {
+      "text": "Blog",
+      "href": "/blog"
+    }
   ],
   "ctaButton": {
     "text": "Top Deals",
